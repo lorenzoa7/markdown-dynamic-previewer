@@ -220,11 +220,19 @@ export async function getFaviconDataUrl(): Promise<string | null> {
 
 export function replaceObsidianEmbeds(markdown: string): string {
   return markdown.replace(/!\[\[(.+?)\]\]/g, (match, inner) => {
-    const [rawName] = inner.split('|'); // ignora o " |527"
-    const fileName = rawName.trim();
+    const [rawName, rawSize] = inner.split('|');
+    const fileName = rawName?.trim();
     if (!fileName) return match;
 
     const encoded = encodeURIComponent(fileName);
-    return `![](/api/image?name=${encoded})`;
+
+    let sizeParam = '';
+    const sizeNumber = rawSize ? parseInt(rawSize.trim(), 10) : NaN;
+    if (!Number.isNaN(sizeNumber) && sizeNumber > 0) {
+      sizeParam = `&w=${sizeNumber}`;
+    }
+
+    return `![](/api/image?name=${encoded}${sizeParam})`;
   });
 }
+
