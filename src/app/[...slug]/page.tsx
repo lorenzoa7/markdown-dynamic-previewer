@@ -1,6 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { notFound } from 'next/navigation'
-import { getFaviconDataUrl, getMarkdownFileByUrlPath, replaceObsidianEmbeds } from '@/lib/google-drive'
+import {
+  getFaviconDataUrl,
+  getMarkdownFileByUrlPath,
+  replaceObsidianEmbeds,
+} from '@/lib/google-drive'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkBreaks from 'remark-breaks'
@@ -55,8 +59,7 @@ export default async function EpisodePage({ params, searchParams }: PageProps) {
   const { file, content } = fileData
 
   const title = file.name.replace(/\.md$/i, '')
-  const renderedContent = replaceObsidianEmbeds(content);
-
+  const renderedContent = replaceObsidianEmbeds(content)
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6 pt-2">
@@ -92,15 +95,15 @@ export default async function EpisodePage({ params, searchParams }: PageProps) {
 
                 if (src) {
                   try {
-                    const url = new URL(src, 'http://localhost');
-                    const w = url.searchParams.get('w');
+                    const url = new URL(src, 'http://localhost')
+                    const w = url.searchParams.get('w')
                     if (w) {
-                      const n = parseInt(w, 10);
+                      const n = parseInt(w, 10)
                       if (!Number.isNaN(n) && n > 0) {
-                        maxWidth = `${n}px`;
+                        maxWidth = `${n}px`
                       }
                     }
-                  } catch { }
+                  } catch {}
                 }
 
                 return (
@@ -108,13 +111,13 @@ export default async function EpisodePage({ params, searchParams }: PageProps) {
                     src={src}
                     alt={alt ?? ''}
                     {...props}
-                    className='block mx-auto my-4 h-auto rounded-md shadow-sm'
+                    className="mx-auto my-4 block h-auto rounded-md shadow-sm"
                     style={{
-                      maxWidth: maxWidth ?? '100%'
+                      maxWidth: maxWidth ?? '100%',
                     }}
                   />
                 )
-              }
+              },
             }}
           >
             {renderedContent}

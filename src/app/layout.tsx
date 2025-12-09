@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import {
-  Geist,
   Geist_Mono as GeistMono,
   Courier_Prime as CourierPrime,
 } from 'next/font/google'
