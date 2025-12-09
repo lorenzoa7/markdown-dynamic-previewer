@@ -35,7 +35,7 @@ const auth = new google.auth.GoogleAuth({
   scopes: ['https://www.googleapis.com/auth/drive.readonly'],
 })
 
-const drive = google.drive({ version: 'v3', auth })
+export const drive = google.drive({ version: 'v3', auth })
 
 type DriveFile = {
   id: string
@@ -216,4 +216,15 @@ export async function getFaviconDataUrl(): Promise<string | null> {
   )
 
   return `data:${mimeType};base64,${base64}`
+}
+
+export function replaceObsidianEmbeds(markdown: string): string {
+  return markdown.replace(/!\[\[(.+?)\]\]/g, (match, inner) => {
+    const [rawName] = inner.split('|'); // ignora o " |527"
+    const fileName = rawName.trim();
+    if (!fileName) return match;
+
+    const encoded = encodeURIComponent(fileName);
+    return `![](/api/image?name=${encoded})`;
+  });
 }

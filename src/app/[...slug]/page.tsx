@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { notFound } from 'next/navigation'
-import { getFaviconDataUrl, getMarkdownFileByUrlPath } from '@/lib/google-drive'
+import { getFaviconDataUrl, getMarkdownFileByUrlPath, replaceObsidianEmbeds } from '@/lib/google-drive'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkBreaks from 'remark-breaks'
@@ -55,12 +55,14 @@ export default async function EpisodePage({ params, searchParams }: PageProps) {
   const { file, content } = fileData
 
   const title = file.name.replace(/\.md$/i, '')
+  const renderedContent = replaceObsidianEmbeds(content);
+
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6 pt-2">
       <div className="flex w-full max-w-5xl flex-col gap-6">
         <div className="flex w-full flex-col items-end gap-0.5">
-          <DownloadButton content={content} filename={`${title}.md`} />
+          <DownloadButton content={renderedContent } filename={`${title}.md`} />
 
           <div className="flex w-full items-center justify-center rounded-lg border-2 border-slate-300 p-6 text-center">
             <h1 className="text-center font-title text-3xl font-bold ">
@@ -87,7 +89,7 @@ export default async function EpisodePage({ params, searchParams }: PageProps) {
               ),
             }}
           >
-            {fileData.content}
+            {renderedContent}
           </ReactMarkdown>
         </article>
       </div>
